@@ -1,0 +1,49 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agent-groups",
+  "account_id": "YOUR_CLOUDFLARE_ACCOUNT_ID",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-10",
+  "routes": [
+    {
+      "pattern": "agents.example.com",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agent-groups",
+      "database_id": "YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 8 * * *"]
+  },
+  "vars": {
+    "SITE_NAME": "Agent Groups",
+    "SITE_URL": "https://agents.example.com",
+    "EMAIL_DOMAIN": "example.com",
+    "EMAIL_SEND_ENABLED": "true",
+    "ADMIN_NOTIFY_EMAIL": "notify@example.com"
+  }
+}

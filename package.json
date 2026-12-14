@@ -1,0 +1,21 @@
+{
+  "name": "agent-google-groups",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "types": "wrangler types",
+    "db:migrate:local": "wrangler d1 migrations apply agent-google-groups --local",
+    "db:migrate:remote": "wrangler d1 migrations apply agent-google-groups --remote"
+  },
+  "dependencies": {
+    "postal-mime": "^2.7.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "wrangler": "^4.151.3"
+  }
+}
